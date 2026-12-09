@@ -32,9 +32,9 @@ If you want tighter control than the default allow-list in [`Makefile`](./Makefi
 ```sh
 cd ~/dotfiles
 stow -nv zsh git tmux nvim ghostty starship ssh ripgrep gdircolors
-stow --no-folding -nv codex-config
+stow --no-folding -nv codex-config claude-config
 stow -v zsh git tmux nvim ghostty starship ssh ripgrep gdircolors
-stow --no-folding -v codex-config
+stow --no-folding -v codex-config claude-config
 ```
 
 Use `make stow-list` to inspect the current default package set.
@@ -58,6 +58,7 @@ Use `make stow-list` to inspect the current default package set.
 | `asdf/` | `~/.asdfrc`, `~/.tool-versions` | Runtime version management |
 | `bat/` | `~/.config/bat/` | `bat` theme/config |
 | `codex-config/` | `~/.codex/AGENTS.md`, `~/.codex/policies/`, `~/.codex/parallel-work.config.toml`, `~/.codex/skills/orchestrating-parallel-worktrees/` | Global and progressive Codex policy plus the opt-in parallel-work profile and local orchestration skill; private runtime state remains local |
+| `claude-config/` | `~/.claude/CLAUDE.md`, `~/.claude/skills/orchestrating-parallel-worktrees`, `~/.claude/skills/maestro-mobile-testing` | Claude Code port of the global Codex policy, routed to the shared `~/.codex/policies/`; requires `codex-config`; private runtime state remains local |
 | `homebrew/` | Brew bundle files | Package bootstrap via Brewfile |
 
 The installer manages the `~/.local/bin/ctx` binary and bundled agent skills.
@@ -79,6 +80,19 @@ state. Stowing `codex-config` with `--no-folding` links tracked policy, profile,
 and skill files without replacing or folding the real runtime directory. The
 parallel profile remains inactive unless Codex is launched with
 `-p parallel-work`.
+
+The `claude-config` package applies the same pattern to `~/.claude`, which
+holds Claude Code's private runtime state, settings, and transcripts. Its
+`CLAUDE.md` ports the global Codex policy section for section and routes to the
+shared `~/.codex/policies/` files rather than copying them, so stow it with
+`codex-config`. `tests/claude-config-stow.zsh` fails when the two policies'
+section headings diverge. The package also links the two dotfiles-owned skills
+from `codex-config`. Skills installed under `~/.agents/skills` from other
+sources stay local links, as they are for Codex. `~/.claude/settings.json` and
+`~/.claude.json` stay untracked because Claude Code rewrites them. As in
+Codex, Engram runs MCP-only there: keep the user-scope `engram` MCP server
+enabled and the `engram@engram` plugin disabled
+(`claude plugin disable engram@engram --scope user`).
 
 For ordinary isolated task work, create the worktree before starting Codex, then
 make that worktree the session's startup checkout:
