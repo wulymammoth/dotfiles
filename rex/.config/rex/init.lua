@@ -19,6 +19,9 @@ rex.bind("ctrl+b>x", "pane.close") -- kill pane
 
 -- Pickers
 rex.bind("ctrl+b>s", "session.switch") -- search sessions (also cmd+k)
+-- Go to Anything needs Settings > Developer > Developer Mode and
+-- Experimental Features > New quick switcher on Rex 1.0.0; without them
+-- this key (and cmd+p) does nothing.
 rex.bind("ctrl+b>w", "pane.go_to") -- search tabs, panes and sessions (also cmd+p)
 
 -- Press ctrl+b twice to send one ctrl+b through (tmux inside Rex, Neovim page up)
