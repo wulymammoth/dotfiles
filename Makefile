@@ -2,7 +2,7 @@ SHELL := /bin/bash
 
 # Adjust this allow-list to only the packages you actively use.
 # Example: add/remove ghostty, wezterm, neofetch, cursor, etc.
-ALLOW_PACKAGES := asdf bat gdircolors ghostty git homebrew nvim ripgrep ssh starship tmux zsh
+ALLOW_PACKAGES := asdf bat gdircolors ghostty git homebrew nvim rex ripgrep ssh starship tmux zsh
 STATEFUL_PACKAGES := codex-config claude-config
 
 STOW ?= stow

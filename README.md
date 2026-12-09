@@ -31,9 +31,9 @@ If you want tighter control than the default allow-list in [`Makefile`](./Makefi
 
 ```sh
 cd ~/dotfiles
-stow -nv zsh git tmux nvim ghostty starship ssh ripgrep gdircolors
+stow -nv zsh git tmux nvim ghostty rex starship ssh ripgrep gdircolors
 stow --no-folding -nv codex-config claude-config
-stow -v zsh git tmux nvim ghostty starship ssh ripgrep gdircolors
+stow -v zsh git tmux nvim ghostty rex starship ssh ripgrep gdircolors
 stow --no-folding -v codex-config claude-config
 ```
 
