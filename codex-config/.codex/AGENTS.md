@@ -40,6 +40,10 @@ ADRs are authoritative over notes, ctx transcripts, and memories.
   branch, HEAD, dirty state, current task, and owned review artifacts against live
   state before acting on summaries. Prepared multi-writer sessions also repeat
   guard and claim; their Git state, descriptors, and claims establish ownership.
+  After compaction, the `compaction-context` hook injects the user's most recent
+  requests verbatim and the live Git state. Those outrank the compacted summary;
+  when they disagree, or the step in progress or an approval is unclear, ask
+  rather than guess.
 - Invoke `orchestrating-parallel-worktrees` only for two or more writer sessions
   or an existing `.superpowers/parallel/session.conf`. In that explicit
   multi-writer workflow, each prepared writer must run `worktree-session guard`

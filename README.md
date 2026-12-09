@@ -57,7 +57,7 @@ Use `make stow-list` to inspect the current default package set.
 | `gdircolors/` | `~/.dir_colors` | Shared directory color theme for shell tools |
 | `asdf/` | `~/.asdfrc`, `~/.tool-versions` | Runtime version management |
 | `bat/` | `~/.config/bat/` | `bat` theme/config |
-| `codex-config/` | `~/.codex/AGENTS.md`, `~/.codex/policies/`, `~/.codex/parallel-work.config.toml`, `~/.codex/skills/orchestrating-parallel-worktrees/` | Global and progressive Codex policy plus the opt-in parallel-work profile and local orchestration skill; private runtime state remains local |
+| `codex-config/` | `~/.codex/AGENTS.md`, `~/.codex/policies/`, `~/.codex/parallel-work.config.toml`, `~/.codex/skills/orchestrating-parallel-worktrees/`, `~/.codex/hooks/compaction-context` | Global and progressive Codex policy plus the opt-in parallel-work profile, local orchestration skill, and the compaction hook shared with Claude Code; private runtime state remains local |
 | `claude-config/` | `~/.claude/CLAUDE.md`, `~/.claude/skills/orchestrating-parallel-worktrees`, `~/.claude/skills/maestro-mobile-testing` | Claude Code port of the global Codex policy, routed to the shared `~/.codex/policies/`; requires `codex-config`; private runtime state remains local |
 | `homebrew/` | Brew bundle files | Package bootstrap via Brewfile |
 
@@ -93,6 +93,42 @@ sources stay local links, as they are for Codex. `~/.claude/settings.json` and
 Codex, Engram runs MCP-only there: keep the user-scope `engram` MCP server
 enabled and the `engram@engram` plugin disabled
 (`claude plugin disable engram@engram --scope user`).
+
+### Compaction recovery
+
+Agents lose track of in-flight work when a compaction summary drops it. The
+stdlib-only `~/.codex/hooks/compaction-context` hook (tests:
+`tests/test_compaction_context.py`) re-grounds both agents from verbatim
+sources instead of the summary:
+
+- `post-compact` reads the hook input's `transcript_path` and prints the user's
+  last five typed requests verbatim, with injected instructions, tool output,
+  and command wrappers removed. It also prints the working directory's live Git
+  state, and states that these outrank the summary. It always exits 0.
+- `pre-compact` prints a checklist of what a summary must preserve. Claude Code
+  uses `PreCompact` stdout as summary instructions.
+
+Observed Codex compactions on this machine are remote: `compacted` rollout
+records carry an empty message and an opaque `replacement_history`, and Codex
+0.174 has remote compaction v2 paths. A local compact-prompt override is not
+expected to steer that summary, so the memory-policy script still removes
+`experimental_compact_prompt_file` and Codex relies on the post-compaction
+replay. ctx is not used for this recovery: indexing lags by minutes, and forked
+Claude sessions were not indexed.
+
+Hook registration lives in untracked runtime configuration. In
+`~/.claude/settings.json`:
+
+```json
+"hooks": {
+  "PreCompact": [{"hooks": [{"type": "command", "command": "~/.codex/hooks/compaction-context pre-compact", "timeout": 10}]}],
+  "SessionStart": [{"matcher": "compact", "hooks": [{"type": "command", "command": "~/.codex/hooks/compaction-context post-compact", "timeout": 10}]}]
+}
+```
+
+In `~/.codex/hooks.json`, add a `SessionStart` entry with `"matcher": "compact"`
+running the hook by absolute path with `post-compact`, then trust it when Codex
+asks.
 
 For ordinary isolated task work, create the worktree before starting Codex, then
 make that worktree the session's startup checkout:

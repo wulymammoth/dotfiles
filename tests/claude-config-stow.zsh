@@ -43,6 +43,7 @@ for required_policy in \
   "Ordinary single-task work" \
   "explicit integration owner" \
   "local.ctx-history" \
+  '`compaction-context` hook' \
   '`status` (read-only)' \
   '`path` (tied to `PATH`)'
 do

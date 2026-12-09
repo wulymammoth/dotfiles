@@ -1,0 +1,211 @@
+#!/usr/bin/python3
+"""Compaction hooks shared by Claude Code and Codex.
+
+pre-compact   Print what a compaction summary must preserve (Claude PreCompact
+              stdout becomes summary instructions).
+post-compact  Re-ground the agent after compaction from verbatim sources: the
+              user's most recent requests read from the session transcript and
+              the live Git state of the working directory.
+
+Reads the hook payload (JSON with transcript_path and cwd) on stdin. Never
+blocks: every failure degrades to less context and exit status 0, except an
+unknown mode, which exits 1 (a non-blocking hook error).
+"""
+
+import json
+import subprocess
+import sys
+
+
+RECENT_REQUESTS = 5
+MAX_REQUEST_CHARS = 1200
+MAX_OUTPUT_CHARS = 8500
+GIT_TIMEOUT_SECONDS = 3
+
+PRE_COMPACT_CHECKLIST = """\
+When writing the compaction summary, preserve these explicitly; they are what
+the resumed agent most often loses:
+
+1. The user's most recent request, quoted verbatim, and any earlier requests
+   that are still open.
+2. The active task identifier (issue/ticket), repository, physical worktree
+   root, branch, and the base it targets.
+3. Approvals and authorizations currently in effect (for example commit, push,
+   PR, merge, deploy) and their scope; also anything the user said not to do.
+4. The step in progress at the moment of compaction, what has already been
+   verified, and what remains.
+5. Uncommitted or unpushed changes, files being edited, and long-running
+   commands, background jobs, or shared runtime (simulators, devices,
+   environments) currently owned.
+6. Decisions made and approaches rejected, with the reason, so they are not
+   reopened.
+7. The concrete next step, and any open question awaiting the user's answer.
+
+Prefer exact identifiers, paths, commands, and quotes over paraphrase.
+"""
+
+RECOVERY_INSTRUCTIONS = """\
+Before acting: reconcile the compacted summary with the requests and live state
+above. These verbatim sources outrank the compacted summary. If they disagree,
+or the step in progress or an approval is unclear, ask the user instead of
+guessing. Re-check ownership (branch, worktree, task) before any write.
+"""
+
+COMMAND_WRAPPER_PREFIXES = (
+    "<command-name>",
+    "<command-message>",
+    "<command-args>",
+    "<local-command-",
+)
+
+
+def _read_payload():
+    try:
+        payload = json.loads(sys.stdin.read() or "{}")
+    except (ValueError, UnicodeDecodeError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def _claude_request(record):
+    if record.get("type") != "user" or record.get("isMeta") or record.get("isCompactSummary"):
+        return None
+    content = (record.get("message") or {}).get("content")
+    if isinstance(content, str):
+        text = content
+    elif isinstance(content, list):
+        if any(isinstance(part, dict) and part.get("type") == "tool_result" for part in content):
+            return None
+        text = "\n".join(
+            part.get("text", "")
+            for part in content
+            if isinstance(part, dict) and part.get("type") == "text"
+        )
+    else:
+        return None
+    text = text.strip()
+    if not text or text.startswith(COMMAND_WRAPPER_PREFIXES):
+        return None
+    return text
+
+
+def _codex_request(record):
+    if record.get("type") != "response_item":
+        return None
+    payload = record.get("payload") or {}
+    if payload.get("type") != "message" or payload.get("role") != "user":
+        return None
+    parts = []
+    for part in payload.get("content") or []:
+        if not isinstance(part, dict) or part.get("type") != "input_text":
+            continue
+        text = (part.get("text") or "").strip()
+        # Codex injects instructions, environment context, and attachment
+        # markers as user-role items; the user's own words are plain text.
+        if not text or text.startswith("<") or text.startswith("# AGENTS.md instructions"):
+            continue
+        parts.append(text)
+    return "\n".join(parts) or None
+
+
+def recent_requests(transcript_path, limit=RECENT_REQUESTS):
+    requests = []
+    with open(transcript_path, encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            try:
+                record = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(record, dict):
+                continue
+            text = _claude_request(record) or _codex_request(record)
+            if text and (not requests or requests[-1] != text):
+                requests.append(text)
+    return requests[-limit:]
+
+
+def _git(cwd, *args):
+    result = subprocess.run(
+        ["git", "-C", cwd, *args],
+        capture_output=True,
+        text=True,
+        timeout=GIT_TIMEOUT_SECONDS,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip())
+    return result.stdout.strip()
+
+
+def git_state(cwd):
+    if not cwd:
+        return "Live state: working directory unknown."
+    try:
+        root = _git(cwd, "rev-parse", "--show-toplevel")
+    except (RuntimeError, OSError, subprocess.SubprocessError):
+        return "Live state of %s: not a git repository." % cwd
+    lines = ["Live state of %s:" % cwd, "- repository root: %s" % root]
+    try:
+        lines.append("- branch: %s" % (_git(cwd, "branch", "--show-current") or "(detached HEAD)"))
+    except (RuntimeError, OSError, subprocess.SubprocessError):
+        pass
+    try:
+        lines.append("- HEAD: %s" % _git(cwd, "log", "-1", "--format=%h %s"))
+    except (RuntimeError, OSError, subprocess.SubprocessError):
+        lines.append("- HEAD: (no commits)")
+    try:
+        status = _git(cwd, "status", "--porcelain")
+        changed = len([line for line in status.splitlines() if line.strip()])
+        lines.append("- %d uncommitted change(s)" % changed)
+    except (RuntimeError, OSError, subprocess.SubprocessError):
+        pass
+    return "\n".join(lines)
+
+
+def _clip(text):
+    if len(text) <= MAX_REQUEST_CHARS:
+        return text
+    return text[:MAX_REQUEST_CHARS].rstrip() + " … [truncated]"
+
+
+def post_compact(payload):
+    sections = ["## Post-compaction recovery (verbatim sources, not the summary)"]
+    transcript_path = payload.get("transcript_path")
+    try:
+        if not transcript_path:
+            raise OSError("no transcript_path in hook input")
+        requests = recent_requests(transcript_path)
+    except OSError as error:
+        sections.append("Recent requests: transcript unavailable (%s)." % error)
+    else:
+        if requests:
+            body = ["The user's last %d request(s), verbatim, oldest first:" % len(requests)]
+            for number, text in enumerate(requests, 1):
+                # Indent continuation lines so a request's own numbered
+                # lists cannot be mistaken for separate requests.
+                body.append("[%d] %s" % (number, _clip(text).replace("\n", "\n    ")))
+            sections.append("\n".join(body))
+        else:
+            sections.append("Recent requests: none found in the transcript.")
+    sections.append(git_state(payload.get("cwd")))
+    sections.append(RECOVERY_INSTRUCTIONS)
+    output = "\n\n".join(sections)
+    if len(output) > MAX_OUTPUT_CHARS:
+        output = output[:MAX_OUTPUT_CHARS].rstrip() + "\n… [truncated]\n\n" + RECOVERY_INSTRUCTIONS
+    return output
+
+
+def main(argv):
+    mode = argv[1] if len(argv) > 1 else ""
+    if mode == "pre-compact":
+        _read_payload()
+        sys.stdout.write(PRE_COMPACT_CHECKLIST)
+        return 0
+    if mode == "post-compact":
+        sys.stdout.write(post_compact(_read_payload()))
+        return 0
+    sys.stderr.write("usage: compaction-context pre-compact|post-compact < hook-input.json\n")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

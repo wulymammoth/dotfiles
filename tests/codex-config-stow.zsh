@@ -190,6 +190,16 @@ scripts_target="$test_root/.codex/skills/orchestrating-parallel-worktrees/script
 [[ -d "$scripts_target" && ! -L "$scripts_target" ]] \
   || fail "orchestration scripts must remain a real directory"
 
+compaction_source="$repo_root/codex-config/.codex/hooks/compaction-context"
+compaction_link="$test_root/.codex/hooks/compaction-context"
+[[ -x "$compaction_source" ]] || fail "compaction-context hook must be executable"
+[[ -d "$test_root/.codex/hooks" && ! -L "$test_root/.codex/hooks" ]] \
+  || fail ".codex/hooks must remain a real directory"
+[[ -L "$compaction_link" && "${compaction_link:A}" == "$compaction_source" ]] \
+  || fail "compaction-context hook must resolve to the codex-config package"
+rg --fixed-strings --quiet '`compaction-context` hook' "$global_agents" \
+  || fail "global AGENTS policy must describe the compaction-context hook"
+
 [[ -d "$test_root/.codex" && ! -L "$test_root/.codex" ]] \
   || fail ".codex must remain a real directory"
 [[ -L "$test_root/.codex/AGENTS.md" ]] \
