@@ -8,7 +8,8 @@ was run, reverted from a snapshot, and redone selectively.
 ## Taken from upstream, with local fixes reapplied
 
 `accessibility`, `core-web-vitals`, `find-skills`, `ios-design-guidelines`,
-`performance` and `seo` now run upstream at the lock file's recorded commit,
+`performance`, `seo` and `web-quality-audit` now run upstream at the lock
+file's recorded commit,
 plus [personal-skills.patch](personal-skills.patch) (apply with `patch -p1` in
 `~/.agents/skills`). `mom-test` runs upstream unchanged.
 
@@ -19,6 +20,13 @@ Upstream still calls 18px "large text"; the patch keeps the 18pt (24px)
 correction. `ios-design-guidelines/references/swiftui-patterns.md` is local
 only (consolidated from `mobile-ios-design`).
 
+`web-quality-audit` takes upstream v2 (evidence-led workflow, DevTools MCP
+routing, read-only `analyze.sh`) with three local changes: its security
+bullets and reference link point at the local
+`references/browser-security.md` instead of `best-practices` (consolidated
+2026-09-06); touch targets use the WCAG 2.2 AA 24×24 CSS px minimum, matching
+`accessibility`; the weekly/monthly checklist is removed.
+
 ## Kept local, not updated
 
 - `postiz`: keeps the MCP-first rewrite. Upstream is a 913-line CLI-first guide
@@ -28,8 +36,6 @@ only (consolidated from `mobile-ios-design`).
   installed. Adopting it means installing those and moving the
   `.Codex-context.md` glossary rule into `domain-modeling`.
   `improve-codebase-architecture` also carries 2026-12-10 prompt-audit edits.
-- `web-quality-audit`: keeps the local router. Upstream v2 is an evidence-led
-  rewrite that also covers best practices; not yet reviewed.
 
 ## Updating later
 
