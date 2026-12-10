@@ -17,6 +17,45 @@ rex.bind("ctrl+b>p", "client.tab.previous") -- previous window
 rex.bind("ctrl+b>z", "pane.zoom") -- zoom pane
 rex.bind("ctrl+b>x", "pane.close") -- kill pane
 
+-- Last pane / last tab (tmux's ; and l), built on the server's focus history.
+-- focus_history.reverse jumps back to the previously focused block; calling it
+-- again returns to where you were, so each key toggles between two places.
+local function active_window()
+  local view, err = rex.session.view{}
+  if err ~= nil then error(err, 0) end
+  return view.active_window_id
+end
+
+rex.action{
+  name = "last_pane",
+  title = "Focus Last Pane",
+  category = "Pane",
+  description = "Go back to the previously focused pane in this tab, like tmux's last-pane.",
+  keywords = "last pane previous recent toggle tmux",
+  run = function(ctx)
+    local _, err = rex.call("focus_history.reverse", { window_id = active_window() })
+    if err ~= nil then error(err, 0) end
+  end,
+}
+
+rex.action{
+  name = "last_tab",
+  title = "Show Last Tab",
+  category = "Tab",
+  description = "Go back to the previously focused tab in this session, like tmux's last-window.",
+  keywords = "last tab window previous recent toggle tmux",
+  run = function(ctx)
+    local _, err = rex.call("focus_history.reverse", {
+      session_id = ctx.session_id,
+      not_window_id = active_window(),
+    })
+    if err ~= nil then error(err, 0) end
+  end,
+}
+
+rex.bind("ctrl+b>;", "last_pane") -- last pane
+rex.bind("ctrl+b>l", "last_tab") -- last window
+
 -- Pickers
 rex.bind("ctrl+b>s", "session.switch") -- search sessions (also cmd+k)
 -- Go to Anything needs Settings > Developer > Developer Mode and
