@@ -79,6 +79,9 @@ It is **not a network sandbox**. Cloud, login, AI analysis, upload/bugreport,
 external services in flows, and paid CI are outside this local setup and need
 their own review/authorization. Do not bypass the launcher to restore them.
 
-Use existing `ios-ui-regression-guard` for native/visual test selection and
-`expo-mobile-release-discipline` when release/runtime boundaries apply. Simulator
+Use the existing `ios-ui-regression-guard` skill
+(`${CODEX_HOME:-$HOME/.codex}/skills/ios-ui-regression-guard/SKILL.md`) for
+native/visual test selection and `expo-mobile-release-discipline`
+(`${CODEX_HOME:-$HOME/.codex}/skills/expo-mobile-release-discipline/SKILL.md`)
+when release/runtime boundaries apply. Simulator
 success does not establish TestFlight, real-device audio, or provider readiness.

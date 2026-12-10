@@ -111,6 +111,11 @@ ADRs are authoritative over notes, ctx transcripts, and memories.
   not grant shared-resource ownership. A bounded autonomous run keeps its
   recorded envelope; separately authorized delivery can follow `LOCAL_READY`
   without reapproval.
+- HyperFrames/HeyGen media generation spends provider credits. A media request
+  authorizes that spend only within a limit written to
+  `.hyperframes/credit-limit.json`; if none is set, ask for a limit before the
+  first paid call. Within the limit, the media skills' plan and pricing rules
+  apply.
 
 ## Tools and context
 
@@ -122,8 +127,8 @@ ADRs are authoritative over notes, ctx transcripts, and memories.
 - For Maestro-based native UI tests or explicit Expo/React Native harness
   adoption, use `maestro-mobile-testing`. Retain the repository's chosen test
   stack; global tool availability does not authorize runtime or cloud actions.
-- Use the task tools (`TaskCreate`/`TaskUpdate`) for substantial multi-step work
-  and keep their status current.
+- Use the available task-tracking tool, when the session has one, for
+  substantial multi-step work and keep its status current.
 
 ### Waiting and status checks
 

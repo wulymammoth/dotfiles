@@ -1,6 +1,6 @@
 ---
 name: orchestrating-parallel-worktrees
-description: Use when coordinating two or more independent Codex writer sessions in linked Git worktrees, or when starting or resuming from .superpowers/parallel/session.conf.
+description: Use when coordinating two or more independent agent writer sessions (Codex or Claude) in linked Git worktrees, or when starting or resuming from .superpowers/parallel/session.conf.
 ---
 
 # Orchestrating Parallel Worktrees
