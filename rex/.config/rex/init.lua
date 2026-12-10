@@ -49,11 +49,16 @@ rex.action{
   description = "Go back to the previously focused tab in this session, like tmux's last-window.",
   keywords = "last tab window previous recent toggle tmux",
   run = function(ctx)
-    local _, err = rex.call("focus_history.reverse", {
+    local r, err = rex.call("focus_history.reverse", {
       session_id = ctx.session_id,
       not_window_id = active_window(),
     })
     if err ~= nil then error(err, 0) end
+    -- Rex for Mac 1.0.0 doesn't follow server-side active-window changes, so
+    -- also ask the app itself to show the tab the history pointed at.
+    if r and r.reversed then
+      rex.client.queue("session.select", { session_id = r.session_id, window_id = r.window_id })
+    end
   end,
 }
 
