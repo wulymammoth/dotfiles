@@ -1,0 +1,386 @@
+diff -ruN a/accessibility/SKILL.md b/accessibility/SKILL.md
+--- a/accessibility/SKILL.md	2026-12-10 09:07:01
++++ b/accessibility/SKILL.md	2026-12-10 09:18:14
+@@ -102,8 +102,8 @@
+ 
+ | Text Size | AA minimum | AAA enhanced |
+ |-----------|------------|--------------|
+-| Normal text (< 18px / < 14px bold) | 4.5:1 | 7:1 |
+-| Large text (≥ 18px / ≥ 14px bold) | 3:1 | 4.5:1 |
++| Normal text (< 18pt regular / < 14pt bold) | 4.5:1 | 7:1 |
++| Large text (≥ 18pt regular / ≥ 14pt bold) | 3:1 | 4.5:1 |
+ | UI components & graphics | 3:1 | 3:1 |
+ 
+ ```css
+@@ -462,3 +462,5 @@
+ - [Web Quality Audit](../web-quality-audit/SKILL.md)
+ - [WCAG criteria reference](references/WCAG.md)
+ - [Accessibility code patterns](references/A11Y-PATTERNS.md)
++
++Large text means at least 24 CSS px regular or approximately 18.67 CSS px bold (18pt / 14pt). An 18px regular label at 3.2:1 fails WCAG AA. Source: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+diff -ruN a/core-web-vitals/SKILL.md b/core-web-vitals/SKILL.md
+--- a/core-web-vitals/SKILL.md	2026-12-10 09:07:01
++++ b/core-web-vitals/SKILL.md	2026-12-10 09:18:14
+@@ -40,7 +40,7 @@
+ - Hero image or video
+ - Large text block
+ - Background image
+-- `<svg>` element
++- `<image>` elements inside SVG; the `<svg>` container itself is not an LCP candidate
+ 
+ ### Common LCP issues
+ 
+diff -ruN a/find-skills/SKILL.md b/find-skills/SKILL.md
+--- a/find-skills/SKILL.md	2026-12-10 09:07:01
++++ b/find-skills/SKILL.md	2026-12-10 09:18:14
+@@ -42,7 +42,7 @@
+ 
+ ### Step 2: Check the Leaderboard First
+ 
+-Before running a CLI search, check the [skills.sh leaderboard](https://skills.sh/) to see if a well-known skill already exists for the domain. The leaderboard ranks skills by total installs, surfacing the most popular and battle-tested options.
++Before running a CLI search, check the [skills.sh leaderboard](https://skills.sh/) to see if a well-known skill already exists for the domain. The leaderboard ranks skills by total installs, surfacing widely installed options; popularity does not establish quality or safety.
+ 
+ For example, top skills for web development include:
+ - `vercel-labs/agent-skills` — React, Next.js, web design (100K+ installs each)
+@@ -66,9 +66,12 @@
+ 
+ **Do not recommend a skill based solely on search results.** Always verify:
+ 
+-1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
+-2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
+-3. **GitHub stars** — Check the source repository. A skill from a repo with <100 stars should be treated with skepticism.
++1. **Task fit and overlap** — Identify a concrete gap in the installed stack.
++2. **Source and maintenance** — Read the actual instructions and scripts, revision history, license, dependencies, and compatibility with current policy. Publisher identity is evidence, not a guarantee.
++3. **Execution and data access** — Inspect install commands, network destinations, credential handling, destructive actions, and generated artifacts.
++4. **Behavioral evidence** — Exercise a realistic bounded task before recommending adoption. Stars and installs are discovery signals only.
++
++Recommendation is read-only. Installing, enabling, replacing, or updating a skill requires user authorization.
+ 
+ ### Step 5: Present Options to the User
+ 
+diff -ruN a/ios-design-guidelines/SKILL.md b/ios-design-guidelines/SKILL.md
+--- a/ios-design-guidelines/SKILL.md	2026-12-10 09:07:01
++++ b/ios-design-guidelines/SKILL.md	2026-12-10 09:18:14
+@@ -724,7 +724,7 @@
+ **Impact:** MEDIUM
+ 
+ ### Rule 8.1: Onboarding — Max 3 Pages, Skippable
+-Keep onboarding to 3 or fewer pages. Always provide a skip option. Defer sign-in until the user needs authenticated features.
++Keep onboarding brief; page count and skip behavior depend on the product and any required setup. Defer sign-in until the user needs authenticated features.
+ 
+ ```swift
+ TabView {
+@@ -813,7 +813,7 @@
+ **Impact:** HIGH
+ 
+ ### Rule 9.1: Request Permissions in Context
+-Request a permission at the moment the user takes an action that needs it — never at app launch.
++Request permission in context. Avoid asking at launch unless the protected resource is required for the app to function. See https://developer.apple.com/design/human-interface-guidelines/privacy
+ 
+ **Correct:**
+ ```swift
+@@ -836,7 +836,7 @@
+ ```
+ 
+ ### Rule 9.2: Explain Before System Prompt
+-Show a custom explanation screen before triggering the system permission dialog. The system dialog only appears once — if the user denies, the app must direct them to Settings.
++Use a custom explanation only when additional context is necessary; do not routinely put an extra screen before every system prompt. Permission behavior varies by framework and OS version. Consult current Apple documentation and handle each authorization status.
+ 
+ ```swift
+ struct LocationExplanation: View {
+@@ -1035,7 +1035,7 @@
+ 
+ ### Privacy
+ - [ ] Permissions are requested in context, not at launch
+-- [ ] Custom explanation shown before each system permission dialog
++- [ ] Permission requests are contextual; any custom explanation is necessary and follows current platform guidance
+ - [ ] Sign in with Apple offered alongside other providers
+ - [ ] App is usable without an account for basic features
+ - [ ] ATT prompt is shown if tracking, and denial is respected
+@@ -1081,3 +1081,7 @@
+ 14. **Stacked modals** — Presenting a sheet on top of a sheet on top of a sheet creates navigation confusion. Use navigation within a single modal instead.
+ 
+ 15. **Dark Mode as an afterthought** — Using hardcoded colors means the app is either broken in Dark Mode or light mode. Always use semantic colors.
++
++## Additional SwiftUI examples
++
++Use [SwiftUI patterns](references/swiftui-patterns.md) when examples help. These are illustrative patterns, not universal HIG requirements. Check deployment targets and current Apple documentation before adopting APIs. Preserve the repository UI/test stack and accepted product design.
+diff -ruN a/ios-design-guidelines/references/swiftui-patterns.md b/ios-design-guidelines/references/swiftui-patterns.md
+--- a/ios-design-guidelines/references/swiftui-patterns.md	1969-12-31 19:00:00
++++ b/ios-design-guidelines/references/swiftui-patterns.md	2026-09-06 11:44:59
+@@ -0,0 +1,254 @@
++# iOS Mobile Design
++
++Master iOS Human Interface Guidelines (HIG) and SwiftUI patterns to build polished, native iOS applications that feel at home on Apple platforms.
++
++## When to Use This Skill
++
++- Designing iOS app interfaces following Apple HIG
++- Building SwiftUI views and layouts
++- Implementing iOS navigation patterns (NavigationStack, TabView, sheets)
++- Creating adaptive layouts for iPhone and iPad
++- Using SF Symbols and system typography
++- Building accessible iOS interfaces
++- Implementing iOS-specific gestures and interactions
++- Designing for Dynamic Type and Dark Mode
++
++## Core Concepts
++
++### 1. Human Interface Guidelines Principles
++
++**Clarity**: Content is legible, icons are precise, adornments are subtle
++**Deference**: UI helps users understand content without competing with it
++**Depth**: Visual layers and motion convey hierarchy and enable navigation
++
++**Platform Considerations:**
++
++- **iOS**: Touch-first, compact displays, portrait orientation
++- **iPadOS**: Larger canvas, multitasking, pointer support
++- **visionOS**: Spatial computing, eye/hand input
++
++### 2. SwiftUI Layout System
++
++**Stack-Based Layouts:**
++
++```swift
++// Vertical stack with alignment
++VStack(alignment: .leading, spacing: 12) {
++    Text("Title")
++        .font(.headline)
++    Text("Subtitle")
++        .font(.subheadline)
++        .foregroundStyle(.secondary)
++}
++
++// Horizontal stack with flexible spacing
++HStack {
++    Image(systemName: "star.fill")
++    Text("Featured")
++    Spacer()
++    Text("View All")
++        .foregroundStyle(.blue)
++}
++```
++
++**Grid Layouts:**
++
++```swift
++// Adaptive grid that fills available width
++LazyVGrid(columns: [
++    GridItem(.adaptive(minimum: 150, maximum: 200))
++], spacing: 16) {
++    ForEach(items) { item in
++        ItemCard(item: item)
++    }
++}
++
++// Fixed column grid
++LazyVGrid(columns: [
++    GridItem(.flexible()),
++    GridItem(.flexible()),
++    GridItem(.flexible())
++], spacing: 12) {
++    ForEach(items) { item in
++        ItemThumbnail(item: item)
++    }
++}
++```
++
++### 3. Navigation Patterns
++
++**NavigationStack (iOS 16+):**
++
++```swift
++struct ContentView: View {
++    @State private var path = NavigationPath()
++
++    var body: some View {
++        NavigationStack(path: $path) {
++            List(items) { item in
++                NavigationLink(value: item) {
++                    ItemRow(item: item)
++                }
++            }
++            .navigationTitle("Items")
++            .navigationDestination(for: Item.self) { item in
++                ItemDetailView(item: item)
++            }
++        }
++    }
++}
++```
++
++**TabView (iOS 18+):**
++
++```swift
++struct MainTabView: View {
++    @State private var selectedTab = 0
++
++    var body: some View {
++        TabView(selection: $selectedTab) {
++            Tab("Home", systemImage: "house", value: 0) {
++                HomeView()
++            }
++
++            Tab("Search", systemImage: "magnifyingglass", value: 1) {
++                SearchView()
++            }
++
++            Tab("Profile", systemImage: "person", value: 2) {
++                ProfileView()
++            }
++        }
++    }
++}
++```
++
++### 4. System Integration
++
++**SF Symbols:**
++
++```swift
++// Basic symbol
++Image(systemName: "heart.fill")
++    .foregroundStyle(.red)
++
++// Symbol with rendering mode
++Image(systemName: "cloud.sun.fill")
++    .symbolRenderingMode(.multicolor)
++
++// Variable symbol (iOS 16+)
++Image(systemName: "speaker.wave.3.fill", variableValue: volume)
++
++// Symbol effect (iOS 17+)
++Image(systemName: "bell.fill")
++    .symbolEffect(.bounce, value: notificationCount)
++```
++
++**Dynamic Type:**
++
++```swift
++// Use semantic fonts
++Text("Headline")
++    .font(.headline)
++
++Text("Body text that scales with user preferences")
++    .font(.body)
++
++// Custom font that respects Dynamic Type
++Text("Custom")
++    .font(.custom("Avenir", size: 17, relativeTo: .body))
++```
++
++### 5. Visual Design
++
++**Colors and Materials:**
++
++```swift
++// Semantic colors that adapt to light/dark mode
++Text("Primary")
++    .foregroundStyle(.primary)
++Text("Secondary")
++    .foregroundStyle(.secondary)
++
++// System materials for blur effects
++Rectangle()
++    .fill(.ultraThinMaterial)
++    .frame(height: 100)
++
++// Vibrant materials for overlays
++Text("Overlay")
++    .padding()
++    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
++```
++
++**Shadows and Depth:**
++
++```swift
++// Standard card shadow
++RoundedRectangle(cornerRadius: 16)
++    .fill(.background)
++    .shadow(color: .black.opacity(0.1), radius: 8, y: 4)
++
++// Elevated appearance
++.shadow(radius: 2, y: 1)
++.shadow(radius: 8, y: 4)
++```
++
++## Quick Start Component
++
++```swift
++import SwiftUI
++
++struct FeatureCard: View {
++    let title: String
++    let description: String
++    let systemImage: String
++
++    var body: some View {
++        HStack(spacing: 16) {
++            Image(systemName: systemImage)
++                .font(.title)
++                .foregroundStyle(.blue)
++                .frame(width: 44, height: 44)
++                .background(.blue.opacity(0.1), in: Circle())
++
++            VStack(alignment: .leading, spacing: 4) {
++                Text(title)
++                    .font(.headline)
++                Text(description)
++                    .font(.subheadline)
++                    .foregroundStyle(.secondary)
++                    .lineLimit(2)
++            }
++
++            Spacer()
++
++            Image(systemName: "chevron.right")
++                .foregroundStyle(.tertiary)
++        }
++        .padding()
++        .background(.background, in: RoundedRectangle(cornerRadius: 12))
++        .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
++    }
++}
++```
++
++## Best Practices
++
++1. **Use Semantic Colors**: Always use `.primary`, `.secondary`, `.background` for automatic light/dark mode support
++2. **Embrace SF Symbols**: Use system symbols for consistency and automatic accessibility
++3. **Support Dynamic Type**: Use semantic fonts (`.body`, `.headline`) instead of fixed sizes
++4. **Add Accessibility**: Include `.accessibilityLabel()` and `.accessibilityHint()` modifiers
++5. **Use Safe Areas**: Respect `safeAreaInset` and avoid hardcoded padding at screen edges
++6. **Implement State Restoration**: Use `@SceneStorage` for preserving user state
++7. **Support iPad Multitasking**: Design for split view and slide over
++8. **Test on Device**: Simulator doesn't capture full haptic and performance experience
++
++## Common Issues
++
++- **Layout Breaking**: Use `.fixedSize()` sparingly; prefer flexible layouts
++- **Performance Issues**: Use `LazyVStack`/`LazyHStack` for long scrolling lists
++- **Navigation Bugs**: Ensure `NavigationLink` values are `Hashable`
++- **Dark Mode Problems**: Avoid hardcoded colors; use semantic or asset catalog colors
++- **Accessibility Failures**: Test with VoiceOver enabled
++- **Memory Leaks**: Watch for strong reference cycles in closures
+diff -ruN a/performance/SKILL.md b/performance/SKILL.md
+--- a/performance/SKILL.md	2026-12-10 09:07:01
++++ b/performance/SKILL.md	2026-12-10 09:18:14
+@@ -397,3 +397,5 @@
+ ## References
+ 
+ For Core Web Vitals specific optimizations, see [Core Web Vitals](../core-web-vitals/SKILL.md).
++
++TTI was removed from Lighthouse 10. Use field INP for responsiveness; Lighthouse TBT is a lab diagnostic, not an INP measurement. Source: https://developer.chrome.com/docs/lighthouse/performance/interactive
+diff -ruN a/seo/SKILL.md b/seo/SKILL.md
+--- a/seo/SKILL.md	2026-12-10 09:07:02
++++ b/seo/SKILL.md	2026-12-10 09:18:14
+@@ -138,7 +138,7 @@
+ <img src="http://example.com/image.jpg">
+ ```
+ 
+-**Security headers for SEO trust signals:**
++**Security headers for application security (not established ranking signals):**
+ ```
+ Strict-Transport-Security: max-age=31536000; includeSubDomains
+ X-Content-Type-Options: nosniff
