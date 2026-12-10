@@ -12,6 +12,10 @@ rex.bind("ctrl+b>-", "pane.split", { direction = "down" }) -- -
 rex.bind("ctrl+b>c", "client.tab.new") -- c
 
 -- tmux defaults
+rex.bind("ctrl+b>left", "pane.focus", { direction = "left" }) -- select-pane -L
+rex.bind("ctrl+b>right", "pane.focus", { direction = "right" }) -- select-pane -R
+rex.bind("ctrl+b>up", "pane.focus", { direction = "up" }) -- select-pane -U
+rex.bind("ctrl+b>down", "pane.focus", { direction = "down" }) -- select-pane -D
 rex.bind("ctrl+b>n", "client.tab.next") -- next window
 rex.bind("ctrl+b>p", "client.tab.previous") -- previous window
 rex.bind("ctrl+b>z", "pane.zoom") -- zoom pane
