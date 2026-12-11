@@ -72,5 +72,11 @@ rex.bind("ctrl+b>s", "session.switch") -- search sessions (also cmd+k)
 -- this key (and cmd+p) does nothing.
 rex.bind("ctrl+b>w", "pane.go_to") -- search tabs, panes and sessions (also cmd+p)
 
+-- Shell-style next/previous row in an open picker (cmd+k, shift+cmd+p, cmd+p).
+-- client.list.next/previous are Bleeding Edge: they need the snapshot update
+-- channel (Rex 1.0.1-snapshot.2375+). Rex 1.0.0 warns "unknown action" here.
+rex.bind("ctrl+n", "client.list.next")
+rex.bind("ctrl+p", "client.list.previous")
+
 -- Press ctrl+b twice to send one ctrl+b through (tmux inside Rex, Neovim page up)
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
