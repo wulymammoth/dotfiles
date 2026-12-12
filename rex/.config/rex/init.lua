@@ -75,6 +75,11 @@ rex.bind("ctrl+b>w", "pane.go_to") -- search tabs, panes and sessions (also cmd+
 -- Shell-style next/previous row in an open picker (cmd+k, shift+cmd+p, cmd+p).
 -- client.list.next/previous are Bleeding Edge: they need the snapshot update
 -- channel (Rex 1.0.1-snapshot.2375+). Rex 1.0.0 warns "unknown action" here.
+-- Rex runs the first available binding on a key, and a later bind sits above
+-- an earlier one, so the send_key fallbacks below keep ctrl+n/ctrl+p reaching
+-- the shell (history next/previous) when no picker is open.
+rex.bind("ctrl+n", "pane.send_key", { key = "ctrl+n" })
+rex.bind("ctrl+p", "pane.send_key", { key = "ctrl+p" })
 rex.bind("ctrl+n", "client.list.next")
 rex.bind("ctrl+p", "client.list.previous")
 
