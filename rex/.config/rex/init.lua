@@ -88,6 +88,7 @@ rex.bind("ctrl+b>s", "session.switch") -- search sessions (also cmd+k)
 -- Experimental Features > New quick switcher on Rex 1.0.0; without them
 -- this key (and cmd+p) does nothing.
 rex.bind("ctrl+b>w", "pane.go_to") -- search tabs, panes and sessions (also cmd+p)
+rex.bind("ctrl+b>t", "client.sidebar.filter.focus") -- type to filter the sidebar's tabs
 
 -- Shell-style next/previous row in an open picker (cmd+k, shift+cmd+p, cmd+p).
 -- client.list.next/previous are Bleeding Edge: they need the snapshot update
