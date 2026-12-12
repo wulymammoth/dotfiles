@@ -62,8 +62,25 @@ rex.action{
   end,
 }
 
+rex.action{
+  name = "last_session",
+  title = "Switch to Last Session",
+  category = "Session",
+  description = "Go back to the previously focused session, like tmux's switch-client -l.",
+  keywords = "last session previous recent toggle tmux switch-client",
+  run = function(ctx)
+    local r, err = rex.call("focus_history.reverse", { not_session_id = ctx.session_id })
+    if err ~= nil then error(err, 0) end
+    -- As with last_tab, ask the app to show the session the history pointed at.
+    if r and r.reversed then
+      rex.client.queue("session.select", { session_id = r.session_id, window_id = r.window_id })
+    end
+  end,
+}
+
 rex.bind("ctrl+b>;", "last_pane") -- last pane
 rex.bind("ctrl+b>l", "last_tab") -- last window
+rex.bind("ctrl+b>shift+l", "last_session") -- last session (tmux's L)
 
 -- Pickers
 rex.bind("ctrl+b>s", "session.switch") -- search sessions (also cmd+k)
