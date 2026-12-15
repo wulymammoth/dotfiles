@@ -224,7 +224,7 @@ guidance are version-controlled; binaries, credentials, and runtime state are
 not. See [shared Maestro setup](docs/maestro.md). App-specific flows and simulator
 ownership remain project-owned; this setup does not create regression coverage.
 
-`alacritty/`, `cursor/`, `iterm2/`, `neofetch/`, `opencode/`, `wezterm/`, `wtf/`
+`alacritty/`, `cursor/`, `fastfetch/`, `iterm2/`, `opencode/`, `wezterm/`, `wtf/`
 
 ## Tooling
 
