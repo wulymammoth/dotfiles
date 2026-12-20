@@ -63,8 +63,6 @@ brew 'zsh-autosuggestions'
 # Trust individual formulae from third-party taps.
 brew 'cameroncooke/axe/axe', trusted: true
 brew 'gentleman-programming/tap/engram', trusted: true
-brew 'getsentry/xcodebuildmcp/mobilebuildmcp', trusted: true
-brew 'getsentry/xcodebuildmcp/xcodebuildmcp', trusted: true
 brew 'oven-sh/bun/bun', trusted: true
 
 # For the pinned Maestro test CLI, see docs/maestro.md.
