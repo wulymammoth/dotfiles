@@ -52,6 +52,7 @@ Use `make stow-list` to inspect the current default package set.
 | `tmux/` | `~/.tmux.conf`, `~/.tmux/` | Tmux config and plugins |
 | `nvim/` | `~/.config/nvim/` | Neovim configuration |
 | `ghostty/` | `~/.config/ghostty/config` | Primary terminal config |
+| `rex/` | `~/.config/rex/init.lua` | Tmux-style keybindings for Rex |
 | `starship/` | `~/.config/starship.toml` | Cross-shell prompt |
 | `ripgrep/` | `~/.ripgreprc` | Shared ripgrep defaults |
 | `gdircolors/` | `~/.dir_colors` | Shared directory color theme for shell tools |
@@ -228,11 +229,28 @@ ownership remain project-owned; this setup does not create regression coverage.
 
 ## Tooling
 
-The Brewfile installs the CLI tools and desktop apps this repo expects, including:
+The [Brewfile](./homebrew/Brewfile) lists the tools and apps to install on a
+fresh Mac. Homebrew resolves their dependencies. Review any proposed removals
+before running `brew bundle cleanup` because optional tools may be installed separately.
 
-- shells and prompt: `bash`, `starship`, `asdf`, `direnv`, `coreutils`
-- terminal/editor workflow: `tmux`, `neovim`, `ghostty`
-- search/navigation: `ripgrep`, `fd`, `fzf`, `zoxide`, `bat`, `eza`
-- git/dev utilities: `git`, `gh`, `git-delta`, `lazygit`, `pre-commit`
+- **Shell and prompt** — `bash`, `starship`, `asdf`, `direnv`, `coreutils`, `zsh-autosuggestions`
+- **Terminal and editor** — `tmux`, `neovim`, `ghostty`
+- **Search and navigation** — `ripgrep`, `fd`, `fzf`, `zoxide`, `bat`, `eza`
+- **Git and development** — `git`, `gh`, `git-delta`, `lazygit`, `pre-commit`
 
-See [`homebrew/Brewfile`](./homebrew/Brewfile) for the full package list, casks, MAS apps, and VS Code extensions.
+### Zsh and Rex
+
+Open a new interactive Zsh shell and type the start of a previous command.
+Press Right Arrow or Ctrl-E at the end of the line to accept the suggestion
+without running it.
+
+The Brewfile installs JetBrains Mono Nerd Font. In Rex settings, select
+**JetBrainsMono Nerd Font** at **14 pt**. Rex saves this preference locally.
+Stow links the [Rex keybindings](./rex/.config/rex/init.lua).
+
+### Linters
+
+Use project dependencies or Neovim's Mason for linters. The
+[`make test-maestro` target](./Makefile) looks for ShellCheck on `PATH` first,
+then in Mason's `bin` directory. If needed, run `:MasonInstall shellcheck`
+in Neovim before running the tests.

@@ -48,4 +48,5 @@ maestro-doctor:
 test-maestro:
 	$(PYTHON) -B -m unittest discover -s tests -p 'test_maestro_toolchain.py' -v
 	zsh tests/maestro-integration.zsh
-	shellcheck maestro/.local/bin/maestro
+	# Fall back to Neovim's local ShellCheck for this check only.
+	PATH="$$PATH:$${XDG_DATA_HOME:-$$HOME/.local/share}/nvim/mason/bin" shellcheck maestro/.local/bin/maestro
