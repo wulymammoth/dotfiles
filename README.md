@@ -202,6 +202,9 @@ skills remain disabled in Codex and available to other installations. Superpower
 and Visual Companion/Design Lock remain the normal design workflow; see the
 [cleanup and restore record](docs/skill-maintenance/2026-09-10/README.md).
 
+See [skill maintenance](docs/skill-maintenance/README.md) for the reviewed
+Codex and Claude Code inventory, local audit, update channels and recovery.
+
 Architecture work uses `codebase-design`, `improve-codebase-architecture`, and
 `vercel-composition-patterns` selectively through the global
 [architecture policy](codex-config/.codex/policies/architecture.md).

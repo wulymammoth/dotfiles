@@ -1,0 +1,440 @@
+{
+  "reviewed": "2026-12-21",
+  "links": {
+    ".claude/skills/grill-me": ".agents/skills/grill-me"
+  },
+  "skills": {
+    "accessibility": {
+      "copies": {
+        "agents": "ed3b2586650b372d883b6cd77ec70760343aeecddb197f01e285579bef39cdc7"
+      },
+      "source": "addyosmani/web-quality-skills",
+      "directory": "skills/accessibility",
+      "lock_tree": "90b7b38a892c625d19408df411e46cca7ff3819d",
+      "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "patch": "2026-12-10/personal-skills.patch"
+    },
+    "codebase-design": {
+      "copies": {
+        "agents": "8e1d8f660c222c98fed6665e1e9f827871ae9d50263898b1fe073cf0570b931d",
+        "claude": "link:agents"
+      },
+      "source": "mattpocock/skills",
+      "directory": "skills/engineering/codebase-design",
+      "reviewed_tree": "4cbe1c131e1ea54109cb1e4e5f3c505810db6606",
+      "revision": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa"
+    },
+    "core-web-vitals": {
+      "copies": {
+        "agents": "cfa4fc14e17991e334aee4bdc497e1685c899dfcc406ef82d9b77c5fa4083b1d"
+      },
+      "source": "addyosmani/web-quality-skills",
+      "directory": "skills/core-web-vitals",
+      "lock_tree": "79f9fe00ddd0855b35e7498e3752c6d02304eb65",
+      "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "patch": "2026-12-10/personal-skills.patch"
+    },
+    "counterexample-review": {
+      "copies": {
+        "agents": "effc6227a1399be6b72d9a84078f17366005fc624ba2d70dae41e20dd21af2d4",
+        "claude": "08051881f3361bd822fdc6e6f02beac83bcd004243e272c50b74972407d452d9"
+      },
+      "source": "personal",
+      "policy": "Manual only. Separate host metadata, same instructions."
+    },
+    "ctx": {
+      "copies": {
+        "agents": "785649eeeca67ecb957c4b2fff4c2876dc7506843059ca78aa4615b0080da4fe",
+        "codex": "785649eeeca67ecb957c4b2fff4c2876dc7506843059ca78aa4615b0080da4fe",
+        "claude": "785649eeeca67ecb957c4b2fff4c2876dc7506843059ca78aa4615b0080da4fe"
+      },
+      "disabled": [
+        "agents"
+      ],
+      "source": "tool-managed",
+      "policy": "Check the installing tool separately."
+    },
+    "device-interaction": {
+      "copies": {
+        "agents": "ca1dccae4b6ea1e4cab2e2b20e725a2f6cbef9ff2fa95af0be58eb84e2d851dd"
+      },
+      "source": "tool-managed",
+      "policy": "Check the installing tool separately."
+    },
+    "expo-mobile-release-discipline": {
+      "copies": {
+        "codex": "be685a0cef22d5ad95dc86f0e8ef57313a05f0bc81f1813ad5982bca1008b363"
+      },
+      "source": "personal"
+    },
+    "expo-react-native-runtime-debugging": {
+      "copies": {
+        "codex": "6436217a5ada51c67df9d78522bdae91b5dd481ad3db09adf2e06ef32604c3d0"
+      },
+      "source": "personal"
+    },
+    "find-skills": {
+      "copies": {
+        "agents": "086bcc49acdc06f71e450e465d80d71238fe6c7bb5dad287a05f868803f6bdb1"
+      },
+      "source": "vercel-labs/skills",
+      "directory": "skills/find-skills",
+      "lock_tree": "0608b9862f6392aae590a5c5fc936dd76c7206ad",
+      "revision": "fbf1a44bbc4ba991ba6efdba08580f82dbbb8c75",
+      "patch": "2026-12-21/find-skills.patch"
+    },
+    "general-video": {
+      "copies": {
+        "codex": "f8bbfb1f812fad226d7796f413504a523b311c2d8bd0ca6e27197e10698af087"
+      },
+      "source": "legacy",
+      "policy": "Codex reference-dependent workflow. Preserve older sibling files."
+    },
+    "grill-me": {
+      "copies": {
+        "agents": "18c783b7ce389265008661d1341d7043518f00417315a1de71cf7b2e90a3d305",
+        "claude": "link:agents"
+      },
+      "source": "mattpocock/skills",
+      "directory": "skills/productivity/grill-me",
+      "lock_tree": "2a1ad17028306ebe45f0e49703fa28b9b2e7f499",
+      "reviewed_tree": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "reviewed_revision": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "patch": "2026-12-21/personal-review.patch"
+    },
+    "hyperframes": {
+      "copies": {
+        "agents": "82acd0b03fe167caf2ea72887af0ede980021fee9f2cd80671857300d310179d",
+        "codex": "0dc6f89d6b3622504aaf72a58fe796a8fb30a44870ff6cd90d618d976d7a133f",
+        "claude": "link:agents"
+      },
+      "disabled": [
+        "codex"
+      ],
+      "source": "heygen-com/hyperframes",
+      "directory": "skills/hyperframes",
+      "lock_tree": "dd12e6a5e5802cb145952478454979b1d10a7b9a",
+      "revision": "1d6a8392ec771cc74550b8f9c9b1359dc66b277e",
+      "release": "v0.10.58"
+    },
+    "hyperframes-animation": {
+      "copies": {
+        "codex": "daca25719e1642d66bc9c4be2da493b8775a3e54c78503eae9807c171b9d7d89"
+      },
+      "source": "legacy",
+      "policy": "Codex reference-dependent workflow. Preserve older sibling files."
+    },
+    "hyperframes-audio": {
+      "copies": {
+        "codex": "ea7799ee1fccf465948505ad64ce48821efbf56438cb4b54728c6712a810fdc5"
+      },
+      "source": "legacy",
+      "policy": "Codex reference-dependent workflow. Preserve older sibling files."
+    },
+    "hyperframes-cli": {
+      "copies": {
+        "agents": "1b6413c1fb292cb72dbb4b3813c74fff18959aa3b0cda8805830fd1ed16468f2",
+        "codex": "b7f084bd7f20b76a2196d9056c2183fd733bd8d3daf44208814b083d8c6e9241",
+        "claude": "link:agents"
+      },
+      "disabled": [
+        "codex"
+      ],
+      "source": "heygen-com/hyperframes",
+      "directory": "skills/hyperframes-cli",
+      "lock_tree": "de537ab49951989f33a7fe2e3bab118862a25eb3",
+      "revision": "1d6a8392ec771cc74550b8f9c9b1359dc66b277e",
+      "release": "v0.10.58"
+    },
+    "hyperframes-core": {
+      "copies": {
+        "codex": "4885be92af06011cd8ede2f8e1c4c7cdf33c20e0743e1a01ab8a7759351b81a8"
+      },
+      "source": "legacy",
+      "policy": "Codex reference-dependent workflow. Preserve older sibling files."
+    },
+    "hyperframes-creative": {
+      "copies": {
+        "codex": "8f531fe361a21478063c53f25a3968c9284d4d26bbe4bdcdc8664775ba536ce9"
+      },
+      "source": "legacy",
+      "policy": "Codex reference-dependent workflow. Preserve older sibling files."
+    },
+    "hyperframes-keyframes": {
+      "copies": {
+        "codex": "daf38816ae81c036e39be381291b6376615c8e3d7be4e2efc3a45922538e5636"
+      },
+      "source": "legacy",
+      "policy": "Codex reference-dependent workflow. Preserve older sibling files."
+    },
+    "hyperframes-registry": {
+      "copies": {
+        "agents": "2666253bc6cb45d4861a0be8916bebd16ffe5fdb161ff5f780606ecfb634063c",
+        "codex": "fb62cfc3506dfd323aa511084216cfd5a87c00318f80a7398ff1666a367ec3f6",
+        "claude": "link:agents"
+      },
+      "disabled": [
+        "codex"
+      ],
+      "source": "heygen-com/hyperframes",
+      "directory": "skills/hyperframes-registry",
+      "lock_tree": "6f0cba24e9b7a5b4eec2d2f013ff9ac3b01d0974",
+      "revision": "1d6a8392ec771cc74550b8f9c9b1359dc66b277e",
+      "release": "v0.10.58"
+    },
+    "hyperframes-studio": {
+      "copies": {
+        "codex": "56c089d8d0c56058962aae3938aca217274cbf489eefbbf7e72dd6e950423656"
+      },
+      "source": "legacy",
+      "policy": "Codex reference-dependent workflow. Preserve older sibling files."
+    },
+    "impeccable-critique": {
+      "copies": {
+        "agents": "7b102c4f5612609c78f32b5093f9590d3c2654ec65871cb59495c45ce41516f5",
+        "claude": "9b933a4fbc1360a353401326819c30d692f0ad419edbc09a65aa00f85b762fcc"
+      },
+      "source": "personal",
+      "policy": "Manual only. Separate host metadata, same instructions."
+    },
+    "improve-codebase-architecture": {
+      "copies": {
+        "agents": "31da0c67525a4ea742aee4bf45572da5bd360b1e7d19d9afe3e07c99cb42aab5",
+        "claude": "link:agents"
+      },
+      "source": "mattpocock/skills",
+      "directory": "skills/engineering/improve-codebase-architecture",
+      "lock_tree": "688c17ec27fe9309d84987716aca37b5ce7f3a88",
+      "reviewed_tree": "613f044467ff738b3478f4bf1cdd876f34db7f74",
+      "reviewed_revision": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "patch": "2026-12-21/personal-review.patch"
+    },
+    "ios-design-guidelines": {
+      "copies": {
+        "agents": "fcc10a85bc3eae8fa9d34bbe638ff0688e6f795dda02195b5f515398041157de"
+      },
+      "source": "ehmo/platform-design-skills",
+      "directory": "skills/ios",
+      "lock_tree": "a557bc63f0a28702214a7edc486705b4a0a5fd75",
+      "revision": "38dad6e1e3c7f0c430a87903b3237f52922e0f4c",
+      "patch": "2026-12-10/personal-skills.patch"
+    },
+    "ios-ui-regression-guard": {
+      "copies": {
+        "codex": "d4bdad277247306db325f317f6364e6c0b931c3518062be960ff35034b0e46f9"
+      },
+      "source": "personal"
+    },
+    "maestro-mobile-testing": {
+      "copies": {
+        "agents": "3af7a42898b3ffbc4b11dd862db732d6dcdb6f12e57573992cf944a377c798e5",
+        "codex": "3af7a42898b3ffbc4b11dd862db732d6dcdb6f12e57573992cf944a377c798e5",
+        "claude": "link:agents"
+      },
+      "source": "dotfiles",
+      "directory": "codex-config/.codex/skills/maestro-mobile-testing"
+    },
+    "media-use": {
+      "copies": {
+        "agents": "a6a2d5d39fed1ae6a5e13b5b872b440f8f844492353ffd40d06c7e8463356e81",
+        "codex": "3d07d41787c46ceb9dda77c76cbb4086d45a55d525668e094935156e2be416b1",
+        "claude": "link:agents"
+      },
+      "disabled": [
+        "codex"
+      ],
+      "source": "heygen-com/hyperframes",
+      "directory": "skills/media-use",
+      "lock_tree": "117bdabdee2828f5cc79201b134b3dbee3d4e3ea",
+      "revision": "1d6a8392ec771cc74550b8f9c9b1359dc66b277e",
+      "release": "v0.10.58"
+    },
+    "mom-test": {
+      "copies": {
+        "agents": "ea468fa7f60b2bb375274b7fe3a9e7aa7435e1e112ba768252f40aadeee4561a",
+        "claude": "link:agents"
+      },
+      "claude_off": true,
+      "source": "wondelai/skills",
+      "directory": "mom-test",
+      "lock_tree": "99fc8b988a466f1fcf5f7d3dc42d4aac97b11732",
+      "revision": "436074a61568d7805e94607bdedec4a73784a6da"
+    },
+    "orchestrating-parallel-worktrees": {
+      "copies": {
+        "agents": "f341d5a0aef476bf5b1a7ac21e27a0fe430e4edb33c6e102a6c1883ba18718b1",
+        "codex": "f341d5a0aef476bf5b1a7ac21e27a0fe430e4edb33c6e102a6c1883ba18718b1",
+        "claude": "link:agents"
+      },
+      "source": "dotfiles",
+      "directory": "codex-config/.codex/skills/orchestrating-parallel-worktrees"
+    },
+    "performance": {
+      "copies": {
+        "agents": "d2997ea5d199489de54e2eab3e3f7710772294f4d9233c264c8a1e87ba71a1b6"
+      },
+      "source": "addyosmani/web-quality-skills",
+      "directory": "skills/performance",
+      "lock_tree": "69232372c8ae1d7f927267073560cbc762251662",
+      "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "patch": "2026-12-10/personal-skills.patch"
+    },
+    "postiz": {
+      "copies": {
+        "agents": "67b10558593130dcb2ef7702ffa54dcd2bdf82b550aaedd797ee577299212e78",
+        "claude": "link:agents"
+      },
+      "claude_off": true,
+      "source": "gitroomhq/postiz-agent",
+      "directory": ".",
+      "lock_tree": "41c5a9dbd6b2776863e7c05c22e7a385c208321c",
+      "policy": "Keep MCP-first adaptation. Review upstream manually."
+    },
+    "repomix-explorer": {
+      "copies": {
+        "agents": "df0fa2e354e6b2f2d384996f547df2bcd9988a5f34f6cd88ba6c69c72024ce19",
+        "claude": "675665b2fd2b8b648b3f21013df0e7db7896279dc9495bec91a653f6f8ad5409"
+      },
+      "claude_off": true,
+      "source": "yamadashy/repomix",
+      "directory": "skills/repomix-explorer",
+      "lock_tree": "b00026a3da8b396ae3637adf2cd2e6432fe8cf76",
+      "policy": "Keep local command preference. Claude copy is off."
+    },
+    "reverse-any-video": {
+      "copies": {
+        "agents": "a75717f7c80e6405fd59a663d31ae98c0f3436bff585b6bbebac0f8e98a45a31",
+        "claude": "link:agents"
+      },
+      "source": "heygen-com/hyperframes",
+      "directory": "skills/reverse-any-video",
+      "lock_tree": "5d8941b711f8c9b633f5275e12365314fcce9df0",
+      "revision": "1d6a8392ec771cc74550b8f9c9b1359dc66b277e",
+      "release": "v0.10.58"
+    },
+    "rex": {
+      "copies": {
+        "agents": "2b3ed6e43fb62535ddf753ac4ace3303c33d085b882859b9bf0e731e30194c29",
+        "claude": "2b3ed6e43fb62535ddf753ac4ace3303c33d085b882859b9bf0e731e30194c29"
+      },
+      "source": "tool-managed",
+      "policy": "Check the installing tool separately."
+    },
+    "scroll-craft": {
+      "copies": {
+        "agents": "8d0afbb7a78be05e87778a5b993b61748510049bd89bedc8bae8186ad63322bc",
+        "claude": "link:agents"
+      },
+      "source": "nateherkai/scroll-craft",
+      "directory": "plugins/nateherk-design/skills/scroll-craft",
+      "lock_tree": "1093fb06f2978f2e366a25945a27d0220e377735",
+      "revision": "75d81f74e83692add18cd7a8a8e078b8a887a579"
+    },
+    "seo": {
+      "copies": {
+        "agents": "ed0e3adc3ba2550b06b6f889ac9540cd8e706d06ccee0741727fe582efd2bbba"
+      },
+      "source": "addyosmani/web-quality-skills",
+      "directory": "skills/seo",
+      "lock_tree": "da1d9c981518b28eded931b8680c2e4c631740af",
+      "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "patch": "2026-12-10/personal-skills.patch"
+    },
+    "soundcoaster-video": {
+      "copies": {
+        "codex": "fe2079f87eaab9092989c9467757d16b777ea98b7e41b324620cb112ec85fb9c"
+      },
+      "source": "personal"
+    },
+    "style-sampling": {
+      "copies": {
+        "agents": "9e4c70797612a60fc03190fb10e987f3cdd67a31cf9de6503704ae2769a02976",
+        "claude": "link:agents"
+      },
+      "source": "heygen-com/hyperframes",
+      "directory": "skills/style-sampling",
+      "lock_tree": "fab52019f2156758148080677a69f8d7d18c1615",
+      "revision": "1d6a8392ec771cc74550b8f9c9b1359dc66b277e",
+      "release": "v0.10.58"
+    },
+    "vercel-composition-patterns": {
+      "copies": {
+        "agents": "1892db0baf4c2c3c6adb7921333b8789c8c38f11749d459c8e367b015bffa8f4",
+        "claude": "link:agents"
+      },
+      "source": "vercel-labs/agent-skills",
+      "directory": "skills/composition-patterns",
+      "reviewed_tree": "e55d99229b270a9a9ae203937ae20fc0868db07f",
+      "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+    },
+    "web-quality-audit": {
+      "copies": {
+        "agents": "5a67209e41eaf4ab9d33503cbbc8f9ab530b6470e7bb022817a5f56159fef293"
+      },
+      "source": "addyosmani/web-quality-skills",
+      "directory": "skills/web-quality-audit",
+      "lock_tree": "a04a8ccbc301e12a7a4680886981db4955ebafbb",
+      "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "patch": "2026-12-10/personal-skills.patch"
+    }
+  },
+  "plugins": {
+    "superpowers": {
+      "agents": [
+        "codex",
+        "claude"
+      ],
+      "source": "wulymammoth/superpowers",
+      "revision": "ad977adb7ca6f6a69fe84db04cc20be9d2028a6d",
+      "version": "7.0.2",
+      "upstream": "obra/superpowers",
+      "reviewed_release": "v7.1.0",
+      "policy": "Preserve Design Lock. Follow the separate checkout handoff.",
+      "marketplace": "superpowers-dev",
+      "cache": {
+        "codex": "2e4729a8f1069761539cfd20139e4afdbf2a424a4bcefb6ba7e3ce8c62ae0571",
+        "claude": "2e4729a8f1069761539cfd20139e4afdbf2a424a4bcefb6ba7e3ce8c62ae0571"
+      }
+    },
+    "egm": {
+      "agents": [
+        "claude"
+      ],
+      "source": "google/elephant-goldfish-model",
+      "version": "0.2.0",
+      "revision": "449cda076143fca87b6696bab59ca2c65d9f309a",
+      "reviewed_revision": "3eeb6e990fce6b160e68811fb7534247c6a26a80",
+      "policy": "Claude manages the cache. Check published plugin version.",
+      "marketplace": "egm",
+      "cache": {
+        "claude": "46847b31c696969a64da97bd75fef35d07299b6af1be281bc278e793dcb7c638"
+      }
+    },
+    "render": {
+      "agents": [
+        "claude"
+      ],
+      "source": "render-oss/render-plugin-claude-code",
+      "version": "0.3.0",
+      "revision": "d7ecf826c5971eb7dfdb5aed79fa838a8d67ff46",
+      "policy": "Check the official Anthropic marketplace pin.",
+      "marketplace": "claude-plugins-official",
+      "cache": {
+        "claude": "c0ed6f0faf5b7c133b5c4b9aeda25601a2d69da5ca239b2c63534250c0d7cdef"
+      }
+    },
+    "frontend-design": {
+      "agents": [
+        "codex"
+      ],
+      "source": "anthropics/claude-plugins-official",
+      "directory": "plugins/frontend-design/skills",
+      "reviewed_tree": "b215f7d4a65ca021ee0440c58d22de7b644f5d71",
+      "version": "1.1.1",
+      "marketplace": "claude-plugins-official",
+      "cache": {
+        "codex": "934ffbbc844ace1437b180b75f92e054d56398bc3066881262d959c8e4a519f3"
+      }
+    }
+  }
+}

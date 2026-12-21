@@ -1,0 +1,36 @@
+--- a/grill-me/SKILL.md
++++ b/grill-me/SKILL.md
+@@ -6 +6 @@
+-Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
++Map the decisions and their prerequisites. Resolve facts from the code, environment and existing documentation first. Start with the material decision that unlocks the most others. Ask one focused question at a time, give your recommended answer and explain its trade-off. After each answer, revisit which decisions remain open. Skip questions the answer already settled.
+@@ -8,3 +8 @@
+-Ask the questions one at a time.
+-
+-If a question can be answered by exploring the codebase, explore the codebase instead.
++When two terms seem interchangeable, try a concrete case where the distinction would change behavior. Summarize the decisions in the project's own vocabulary, including any unresolved dependencies. Respect the scope of the request and existing approvals.
+@@ -16 +14 @@
+-Challenge ambiguous terms and contradictions with concrete scenarios and code evidence. Ask one focused question at a time, with a recommendation, and distinguish an accepted decision from a proposal. Update existing authoritative documentation only when the decision is accepted and the write is within the authorized task. Offer an ADR for a consequential trade-off that needs durable rationale; use the repository's format. Templates are optional references: [glossary](references/CONTEXT-FORMAT.md), [ADR](references/ADR-FORMAT.md).
++Challenge ambiguous terms and contradictions with concrete scenarios and code evidence. Ask one focused question at a time, with a recommendation, and distinguish an accepted decision from a proposal. Update existing authoritative documentation only when the decision is accepted and the write is within the authorized task. Offer an ADR for a hard-to-reverse trade-off whose reasoning a future reader would struggle to reconstruct. Use the repository’s format. Templates are optional references: [glossary](references/CONTEXT-FORMAT.md), [ADR](references/ADR-FORMAT.md).
+--- a/improve-codebase-architecture/SKILL.md
++++ b/improve-codebase-architecture/SKILL.md
+@@ -3 +3 @@
+-description: Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable.
++description: Find deepening opportunities in a codebase, using the project’s existing terminology and accepted decisions. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable.
+@@ -27 +27 @@
+-- **One adapter = hypothetical seam. Two adapters = real seam.**
++- **Adapter count is a signal.** A second implementation can justify a seam. Isolation, testability or ownership may justify one earlier.
+@@ -35 +35 @@
+-Read the project's domain glossary and any ADRs in the area you're touching first.
++Respect the user’s named scope. If the scope is open, consult recent change history to locate recurring friction. Give more weight to difficult changes that keep happening. A large file or frequent edits alone do not justify a refactor.
+@@ -37 +37 @@
+-Then walk the codebase; for a wide multi-file investigation, an `Explore` sub-agent keeps the reading out of your context. Don't follow rigid heuristics — explore organically and note where you experience friction:
++Read the established glossary or context file, including `.Codex-context.md` where used, and the relevant accepted ADRs. Use the shared [codebase-design vocabulary](../codebase-design/SKILL.md). Trace real callers and tests. Ask the following questions within that scope.
+@@ -64 +64 @@
+-**Use CONTEXT.md vocabulary for the domain, and [LANGUAGE.md](LANGUAGE.md) vocabulary for the architecture.** If `CONTEXT.md` defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service."
++**Use the existing project glossary for the domain and [LANGUAGE.md](LANGUAGE.md) for the architecture.** If the glossary defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service."
+@@ -76 +76 @@
+-Side effects happen inline as decisions crystallize:
++Use [grill-me](../grill-me/SKILL.md) to work through dependent decisions. Check each proposed term against code and a concrete edge case. Keep review-only work read-only. Record only accepted decisions when documentation changes are authorized.
+@@ -79 +79 @@
+-- **Sharpening a fuzzy term during the conversation?** Update that glossary right there.
++- **Sharpening a fuzzy term during the conversation?** Use the existing glossary and keep implementation detail in the appropriate design record.
