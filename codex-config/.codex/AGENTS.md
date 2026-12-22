@@ -172,6 +172,14 @@ ADRs are authoritative over notes, ctx transcripts, and memories.
 
 ## Development workflow
 
+The primary agent must read `superpowers:brainstorming` before implementation
+skills or edits when starting a new project, exploring a feature, resolving
+material design or architecture decisions, or creating, finalizing, or applying
+a visual Design Lock. Infer this from context even when the user names no skill.
+Reassess when scope changes materially mid-thread. Reuse existing decisions and
+approvals. Skip design interviews for approved work, mechanical edits, pure
+review, or diagnosis.
+
 For changes to module responsibilities, interfaces, or dependency direction, use
 `codebase-design`. For a focused architecture assessment or refactoring-opportunity
 review, use `improve-codebase-architecture`. For React or React Native component
@@ -187,10 +195,11 @@ skill prompts that ask the user to choose an execution method for ordinary work.
 
 For a routine visual correction within an accepted design, reuse its existing
 authority and capture proportionate runtime evidence. Do not reopen settled
-design choices merely because a file is visual. A governing Design Lock, explicit
-visual file allowlist, repository-specific gate, or final human acceptance
-requirement still applies; missing authority or a change to load-bearing design
-properties is not a routine correction and cannot be waived by this default.
+design choices merely because a file is visual. Even small visual changes retain
+all applicable Design Lock and repository requirements, including the written
+spec, `superpowers:writing-plans`, the visual file allowlist, and final human
+acceptance of the screenshot and diff. Missing authority or a change to
+load-bearing design properties rules out a routine correction.
 
 1. Understand the problem, then inspect existing code, tests, and established
    patterns before proposing changes.
