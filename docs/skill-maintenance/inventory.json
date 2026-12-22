@@ -385,15 +385,15 @@
         "claude"
       ],
       "source": "wulymammoth/superpowers",
-      "revision": "ad977adb7ca6f6a69fe84db04cc20be9d2028a6d",
-      "version": "7.0.2",
+      "revision": "0702d87bca7d6b62d21dbdfaefa5389ce114c56e",
+      "version": "7.1.0",
       "upstream": "obra/superpowers",
       "reviewed_release": "v7.1.0",
-      "policy": "Preserve Design Lock. Follow the separate checkout handoff.",
+      "policy": "Preserve Design Lock. Handle upgrades in the maintained fork checkout.",
       "marketplace": "superpowers-dev",
       "cache": {
-        "codex": "2e4729a8f1069761539cfd20139e4afdbf2a424a4bcefb6ba7e3ce8c62ae0571",
-        "claude": "2e4729a8f1069761539cfd20139e4afdbf2a424a4bcefb6ba7e3ce8c62ae0571"
+        "codex": "120b9c9e6c3b54746dcd84ad7662a7edca52f25b97fc07cd1cbad453946b2b67",
+        "claude": "120b9c9e6c3b54746dcd84ad7662a7edca52f25b97fc07cd1cbad453946b2b67"
       }
     },
     "egm": {
